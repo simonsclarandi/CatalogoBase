@@ -157,7 +157,6 @@ export default function Navbar() {
           </Typography>
 
           {/* ADMIN */}
-          {user && (
             <Box
               sx={{
                 display: {
@@ -196,7 +195,7 @@ export default function Navbar() {
                 </Button>
               )}
             </Box>
-          )}
+          
 
           {/* CART */}
           {!isAdmin && (
