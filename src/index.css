@@ -1,0 +1,156 @@
+/* ─────────────────────────────────────────────
+   RESET BÁSICO
+───────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+/* ─────────────────────────────────────────────
+   HTML / BODY
+───────────────────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  overflow-x: hidden;
+
+  background-color: #F7F5F0;
+}
+
+/* ─────────────────────────────────────────────
+   MEDIA
+───────────────────────────────────────────── */
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ─────────────────────────────────────────────
+   INPUTS
+───────────────────────────────────────────── */
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* ─────────────────────────────────────────────
+   LINKS
+───────────────────────────────────────────── */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ─────────────────────────────────────────────
+   TEXT SELECTION
+───────────────────────────────────────────── */
+
+::selection {
+  background-color: #D8C3A5;
+  color: #1A1A2E;
+}
+
+/* ─────────────────────────────────────────────
+   SCROLLBAR
+───────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F3EEE7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8C3A5;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C8B092;
+}
+
+/* ─────────────────────────────────────────────
+   MUI FIXES
+───────────────────────────────────────────── */
+
+.MuiButton-root {
+  text-transform: none;
+}
+
+.MuiContainer-root {
+  width: 100%;
+}
+
+/* ─────────────────────────────────────────────
+   ANIMACIONES SUAVES
+───────────────────────────────────────────── */
+
+button,
+a,
+img,
+.MuiCard-root,
+.MuiButton-root,
+.MuiIconButton-root {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* ─────────────────────────────────────────────
+   MOBILE FIXES
+───────────────────────────────────────────── */
+
+html,
+body,
+#root {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* ─────────────────────────────────────────────
+   MEJORAS VISUALES
+───────────────────────────────────────────── */
+
+::placeholder {
+  opacity: 0.7;
+}
+
+/* Safari button fix */
+button {
+  border: none;
+  outline: none;
+}
+
+/* Evita highlight azul mobile */
+* {
+  -webkit-tap-highlight-color: transparent;
+}

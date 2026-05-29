@@ -1,0 +1,319 @@
+import {
+  Card,
+  CardMedia,
+  CardContent,
+  CardActions,
+  Typography,
+  Button,
+  Chip,
+  Box,
+  IconButton,
+  Tooltip,
+} from '@mui/material';
+
+import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+
+import { useTheme } from '@mui/material/styles';
+
+import { useNavigate } from 'react-router-dom';
+
+import { useCart } from '../context/CartContext';
+
+import { formatCurrency } from '../utils/whatsapp';
+
+import { STORE_CONFIG } from '../config/store';
+
+const FALLBACK_IMG =
+  'https://via.placeholder.com/400x300?text=Sin+imagen';
+
+const { productPage } = STORE_CONFIG;
+
+export default function ProductCard({ product }) {
+  const { addToCart } = useCart();
+  const theme = useTheme();
+  const navigate = useNavigate();
+
+  const handleViewProduct = () => {
+    navigate(`/product/${product.id}`);
+  };
+
+  return (
+    <Card
+      sx={{
+        height: '100%',
+
+        display: 'flex',
+
+        flexDirection: 'column',
+
+        cursor: 'pointer',
+
+        overflow: 'hidden',
+
+        backgroundColor: theme.palette.background.paper,
+
+        transition: 'all 0.45s ease',
+
+        '&:hover': {
+          transform: 'translateY(-8px)',
+
+          boxShadow: theme.custom.cards.hover,
+
+          '& .product-image': {
+            transform: 'scale(1.06)',
+          },
+
+          '& .product-overlay': {
+            opacity: 1,
+          },
+        },
+      }}
+      onClick={handleViewProduct}
+    >
+      {/* IMAGEN */}
+      <Box
+        sx={{
+          position: 'relative',
+
+          overflow: 'hidden',
+        }}
+      >
+        <CardMedia
+          component="img"
+          height="380"
+          image={product.image || FALLBACK_IMG}
+          alt={product.name}
+          className="product-image"
+          onError={(e) => {
+            e.target.src = FALLBACK_IMG;
+          }}
+          sx={{
+            objectFit: 'cover',
+
+            transition: 'transform 0.7s ease',
+          }}
+        />
+
+        {/* OVERLAY */}
+        <Box
+          className="product-overlay"
+          sx={{
+            position: 'absolute',
+
+            inset: 0,
+
+            background:
+              'linear-gradient(to top, rgba(0,0,0,0.28), rgba(0,0,0,0.02))',
+
+            opacity: 0,
+
+            transition: 'opacity 0.35s ease',
+          }}
+        />
+
+        {/* CATEGORÍA */}
+        {product.category && (
+          <Chip
+            label={product.category}
+            size="small"
+            sx={{
+              position: 'absolute',
+
+              top: 14,
+
+              left: 14,
+
+              backgroundColor:
+                theme.palette.background.paper ,
+
+              color: theme.palette.text.primary,
+
+              fontSize: '0.68rem',
+
+              fontWeight: 600,
+
+              backdropFilter: 'blur(10px)',
+            }}
+          />
+        )}
+
+        {/* SIN STOCK */}
+        {product.stock === 0 && (
+          <Box
+            sx={{
+              position: 'absolute',
+
+              inset: 0,
+
+              bgcolor: 'rgba(0,0,0,0.45)',
+
+              display: 'flex',
+
+              alignItems: 'center',
+
+              justifyContent: 'center',
+            }}
+          >
+            <Typography
+              variant="overline"
+              sx={{
+                color: 'white',
+
+                letterSpacing: '0.15em',
+              }}
+            >
+              {productPage.outOfStockText}
+            </Typography>
+          </Box>
+        )}
+      </Box>
+
+      {/* CONTENIDO */}
+      <CardContent
+        sx={{
+          flexGrow: 1,
+
+          pb: 2,
+
+          p: 3.5,
+        }}
+      >
+        {/* NOMBRE */}
+        <Typography
+          variant="h6"
+          component="h3"
+          sx={{
+            fontSize: '1.12rem',
+
+            lineHeight: 1.3,
+
+            mb: 0.8,
+
+            fontWeight: 600,
+
+            display: '-webkit-box',
+
+            WebkitLineClamp: 2,
+
+            WebkitBoxOrient: 'vertical',
+
+            overflow: 'hidden',
+          }}
+        >
+          {product.name}
+        </Typography>
+
+        {/* DESCRIPCIÓN */}
+        <Typography
+          variant="body2"
+          color="text.secondary"
+          sx={{
+            display: '-webkit-box',
+
+            WebkitLineClamp: 2,
+
+            WebkitBoxOrient: 'vertical',
+
+            overflow: 'hidden',
+
+            mb: 2.4,
+          }}
+        >
+          {product.description}
+        </Typography>
+
+        {/* PRECIO */}
+        <Typography
+          variant="h6"
+          color="secondary.main"
+          sx={{
+            fontWeight: 600,
+
+            fontSize: '1.4rem',
+
+            letterSpacing: '-0.02em',
+          }}
+        >
+          ${formatCurrency(product.price)}
+        </Typography>
+
+        {/* CUOTAS */}
+        <Typography
+          variant="body2"
+          sx={{
+            mt: 0.6,
+
+            color: 'text.secondary',
+
+            fontSize: '0.82rem',
+          }}
+        >
+          {product.installmentText ||
+            productPage.installmentText}
+        </Typography>
+      </CardContent>
+
+      {/* ACCIONES */}
+      <CardActions
+        sx={{
+          px: 3.5,
+
+          pb: 3.5,
+
+          pt: 0,
+
+          gap: 1,
+        }}
+      >
+        {/* AGREGAR */}
+        <Button
+          variant="contained"
+          color="primary"
+          size="small"
+          startIcon={<AddShoppingCartIcon />}
+          disabled={product.stock === 0}
+          onClick={(e) => {
+            e.stopPropagation();
+
+            addToCart(product);
+          }}
+          sx={{
+            flexGrow: 1,
+          }}
+        >
+          {product.stock === 0
+            ? productPage.outOfStockText
+            : productPage.addToCartText}
+        </Button>
+
+        {/* VER */}
+        <Tooltip title="Ver detalle">
+          <IconButton
+            size="small"
+            onClick={(e) => {
+              e.stopPropagation();
+
+              handleViewProduct();
+            }}
+            sx={{
+              border: '1px solid',
+
+              borderColor: 'divider',
+
+              borderRadius: 2.5,
+
+              bgcolor: theme.custom.cards.softBackground,
+
+              '&:hover': {
+                bgcolor: theme.palette.action.hover,
+              },
+            }}
+          >
+            <VisibilityIcon fontSize="small" />
+          </IconButton>
+        </Tooltip>
+      </CardActions>
+    </Card>
+  );
+}
