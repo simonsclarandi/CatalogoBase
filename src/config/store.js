@@ -1,6 +1,7 @@
 export const STORE_CONFIG = {
   sections: [
     'hero',
+    'featured',
     'catalog',
   ],
 
@@ -74,7 +75,7 @@ export const STORE_CONFIG = {
 
   productPage: {
     installmentText:
-      '3 cuotas sin interés',
+      '',
 
     benefits: [
       'Envíos a todo el país',

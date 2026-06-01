@@ -9,6 +9,7 @@ import {
   Box,
   IconButton,
   Tooltip,
+  Stack,
 } from '@mui/material';
 
 import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
@@ -33,6 +34,18 @@ export default function ProductCard({ product }) {
   const { addToCart } = useCart();
   const theme = useTheme();
   const navigate = useNavigate();
+
+  const discount =
+  product.comparePrice &&
+  product.comparePrice > product.price
+    ? Math.round(
+        (
+          (product.comparePrice -
+            product.price) /
+          product.comparePrice
+        ) * 100
+      )
+    : null;
 
   const handleViewProduct = () => {
     navigate(`/product/${product.id}`);
@@ -224,19 +237,52 @@ export default function ProductCard({ product }) {
         </Typography>
 
         {/* PRECIO */}
-        <Typography
-          variant="h6"
-          color="secondary.main"
-          sx={{
-            fontWeight: 600,
+        <Box>
+          {discount && (
+            <Typography
+              sx={{
+                textDecoration:
+                  'line-through',
 
-            fontSize: '1.4rem',
+                color: 'text.secondary',
 
-            letterSpacing: '-0.02em',
-          }}
-        >
-          ${formatCurrency(product.price)}
-        </Typography>
+                fontSize: '0.85rem',
+              }}
+            >
+              $
+              {formatCurrency(
+                product.comparePrice
+              )}
+            </Typography>
+          )}
+
+          <Stack
+            direction="row"
+            spacing={1}
+            alignItems="center"
+          >
+            <Typography
+              variant="h6"
+              color="secondary.main"
+              sx={{
+                fontWeight: 700,
+              }}
+            >
+              $
+              {formatCurrency(
+                product.price
+              )}
+            </Typography>
+
+            {discount && (
+              <Chip
+                label={`${discount}% OFF`}
+                size="small"
+                color="error"
+              />
+            )}
+          </Stack>
+        </Box>
 
         {/* CUOTAS */}
         <Typography

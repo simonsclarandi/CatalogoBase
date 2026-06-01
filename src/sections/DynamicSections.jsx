@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 
-import { Box, Fade, Grid } from '@mui/material';
+import { Box, Fade, Grid, Typography } from '@mui/material';
 
 import HeroSection from './HeroSection';
 import CatalogSection from './CatalogSection';
@@ -57,6 +57,67 @@ export default function DynamicSections() {
     });
   }, [products, category, search]);
 
+  const featuredProducts = useMemo(
+    () =>
+      products.filter(
+        (p) => p.featured === true
+      ),
+    [products]
+  );
+
+  const featuredSection =
+    featuredProducts.length > 0 && (
+      <Box
+        sx={{
+          py: 8,
+          px: 3,
+        }}
+      >
+        <Box
+          sx={{
+            textAlign: 'center',
+            mb: 5,
+          }}
+        >
+          <Typography
+            variant="h3"
+            sx={{
+              mb: 1,
+            }}
+          >
+            Productos destacados
+          </Typography>
+
+          <Typography
+            color="text.secondary"
+          >
+            Nuestra selección especial
+          </Typography>
+        </Box>
+
+        <Grid
+          container
+          spacing={4}
+        >
+          {featuredProducts.map(
+            (product) => (
+              <Grid
+                item
+                xs={12}
+                sm={6}
+                md={4}
+                key={product.id}
+              >
+                <ProductCard
+                  product={product}
+                />
+              </Grid>
+            )
+          )}
+        </Grid>
+      </Box>
+    );
+
   const sectionsMap = {
     hero: (
       <HeroSection
@@ -66,6 +127,8 @@ export default function DynamicSections() {
         scrollToCatalog={scrollToCatalog}
       />
     ),
+
+    featured: featuredSection,
 
     catalog: (
       <CatalogSection

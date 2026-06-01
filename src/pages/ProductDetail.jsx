@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+
 import { useParams, useNavigate } from 'react-router-dom';
 
 import {
@@ -25,12 +27,17 @@ import { formatCurrency } from '../utils/whatsapp';
 
 import { STORE_CONFIG } from '../config/store';
 
+import { useTheme } from '@mui/material/styles';
+
 const FALLBACK_IMG =
   'https://via.placeholder.com/800x1000?text=Sin+imagen';
 
 const { productPage } = STORE_CONFIG;
 
 export default function ProductDetail() {
+
+  const theme = useTheme();
+
   const { id } = useParams();
 
   const navigate = useNavigate();
@@ -40,6 +47,15 @@ export default function ProductDetail() {
   const { addToCart } = useCart();
 
   const product = products.find((p) => p.id === id);
+
+  const [selectedImage, setSelectedImage] =
+  useState(product.image);
+  
+  useEffect(() => {
+    if (product?.image) {
+      setSelectedImage(product.image);
+    }
+  }, [product]);
 
   if (!product) {
     return (
@@ -115,7 +131,7 @@ export default function ProductDetail() {
             >
               <Box
                 component="img"
-                src={product.image || FALLBACK_IMG}
+                src={selectedImage || FALLBACK_IMG}
                 alt={product.name}
                 onError={(e) => {
                   e.target.src = FALLBACK_IMG;
@@ -145,6 +161,46 @@ export default function ProductDetail() {
                 }}
               />
             </Box>
+
+            {product.gallery?.length > 0 && (
+              <Box
+                sx={{
+                  display: 'flex',
+                  gap: 1,
+                  mt: 2,
+                  flexWrap: 'wrap',
+                }}
+              >
+                {[product.image, ...product.gallery].map(
+                  (img, index) => (
+                    <Box
+                      key={index}
+                      component="img"
+                      src={img}
+                      onClick={() =>
+                        setSelectedImage(img)
+                      }
+                      sx={{
+                        width: 80,
+                        height: 80,
+
+                        objectFit: 'cover',
+
+                        borderRadius: 2,
+
+                        cursor: 'pointer',
+
+                        border:
+                          selectedImage === img
+                            ? '2px solid #8E7C68'
+                            : '1px solid #ddd',
+                      }}
+                    />
+                  )
+                )}
+              </Box>
+            )}
+
           </Grid>
 
           {/* INFO */}

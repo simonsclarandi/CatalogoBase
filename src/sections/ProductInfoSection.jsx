@@ -21,6 +21,20 @@ export default function ProductInfoSection({
   product,
   addToCart,
 }) {
+
+  const discount =
+  product.comparePrice &&
+  product.comparePrice > product.price
+    ? Math.round(
+        (
+          (product.comparePrice -
+            product.price) /
+          product.comparePrice
+        ) * 100
+      )
+    : null;
+
+
   return (
     <>
       {/* CATEGORÍA */}
@@ -66,24 +80,56 @@ export default function ProductInfoSection({
       </Typography>
 
       {/* PRECIO */}
-      <Typography
-        variant="h3"
-        color="secondary.main"
-        sx={{
-          fontWeight: 700,
+      <Box sx={{ mb: 2 }}>
+        {discount && (
+          <Typography
+            sx={{
+              textDecoration:
+                'line-through',
 
-          fontSize: {
-            xs: '2rem',
-            md: '2.7rem',
-          },
+              color: 'text.secondary',
 
-          letterSpacing: '-0.03em',
+              fontSize: '1.1rem',
+            }}
+          >
+            $
+            {formatCurrency(
+              product.comparePrice
+            )}
+          </Typography>
+        )}
 
-          mb: 1,
-        }}
-      >
-        ${formatCurrency(product.price)}
-      </Typography>
+        <Stack
+          direction="row"
+          spacing={2}
+          alignItems="center"
+        >
+          <Typography
+            variant="h3"
+            color="secondary.main"
+            sx={{
+              fontWeight: 700,
+
+              fontSize: {
+                xs: '2rem',
+                md: '2.7rem',
+              },
+            }}
+          >
+            $
+            {formatCurrency(
+              product.price
+            )}
+          </Typography>
+
+          {discount && (
+            <Chip
+              label={`${discount}% OFF`}
+              color="error"
+            />
+          )}
+        </Stack>
+      </Box>
 
       {/* CUOTAS */}
       <Typography
@@ -98,6 +144,24 @@ export default function ProductInfoSection({
       </Typography>
 
       <Divider sx={{ mb: 4 }} />
+
+      {product.promotions?.length > 0 && (
+        <Stack
+          direction="row"
+          spacing={1}
+          flexWrap="wrap"
+          sx={{ mb: 3 }}
+        >
+          {product.promotions.map((promo) => (
+            <Chip
+              key={promo}
+              label={promo}
+              color="success"
+              size="small"
+            />
+          ))}
+        </Stack>
+      )}
 
       {/* DESCRIPCIÓN */}
       <Typography

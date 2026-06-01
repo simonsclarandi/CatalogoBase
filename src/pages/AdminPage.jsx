@@ -26,6 +26,8 @@ import {
   TablePagination,
   Paper,
   Avatar,
+  FormControlLabel,
+  Checkbox,
 } from '@mui/material';
 
 import AddIcon from '@mui/icons-material/Add';
@@ -47,14 +49,24 @@ const EMPTY_FORM = {
   name: '',
   description: '',
   price: '',
+  comparePrice: '',
+
   category: '',
   image: '',
   stock: '',
+
   gallery: '',
+
   featured: false,
-  installmentText: '3 cuotas sin interés',
+
+  installmentText: '',
+
   material: '',
   dimensions: '',
+
+  promotion: '',
+
+  promotions: '',
 };
 
 export default function AdminPage() {
@@ -113,8 +125,22 @@ export default function AdminPage() {
   const openEdit = (product) => {
     setForm({
       ...product,
+
       price: String(product.price),
+
+      comparePrice: String(
+        product.comparePrice || ''
+      ),
+
       stock: String(product.stock ?? ''),
+
+      gallery: Array.isArray(product.gallery)
+        ? product.gallery.join(',')
+        : '',
+
+      promotions: Array.isArray(product.promotions)
+        ? product.promotions.join(',')
+        : product.promotions || '',
     });
 
     setEditingId(product.id);
@@ -192,13 +218,23 @@ export default function AdminPage() {
     const payload = {
       ...form,
       price: Number(form.price),
+      comparePrice:
+        form.comparePrice
+          ? Number(form.comparePrice)
+          : null,
       stock: Number(form.stock || 0),
-      gallery: form.gallery
+      gallery: Array.isArray(form.gallery)
         ? form.gallery
-            .split(',')
+        : form.gallery
+            ?.split(',')
             .map((img) => img.trim())
-            .filter(Boolean)
-        : [],
+            .filter(Boolean) || [],
+      promotions: Array.isArray(form.promotions)
+        ? form.promotions
+        : form.promotions
+            ?.split(',')
+            .map((promo) => promo.trim())
+            .filter(Boolean) || [],
     };
 
     if (editingId) {
@@ -808,6 +844,32 @@ export default function AdminPage() {
 
             <Grid item xs={12} md={6}>
               <TextField
+                label="Precio anterior"
+
+                name="comparePrice"
+
+                value={form.comparePrice}
+
+                onChange={handleChange}
+
+                fullWidth
+
+                type="number"
+
+                helperText="Opcional. Para mostrar descuentos."
+
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      $
+                    </InputAdornment>
+                  ),
+                }}
+              />
+            </Grid>
+
+            <Grid item xs={12} md={6}>
+              <TextField
                 label="Stock"
                 name="stock"
                 value={form.stock}
@@ -908,6 +970,32 @@ export default function AdminPage() {
                 fullWidth
               />
             </Grid>
+
+            <Grid item xs={12}>
+              <TextField
+                label="Promociones"
+                name="promotions"
+                value={form.promotions}
+                onChange={handleChange}
+                fullWidth
+                helperText="Ej: Envío gratis, 3 cuotas sin interés, Más vendido"
+              />
+            </Grid>
+
+            <FormControlLabel
+              control={
+                <Checkbox
+                  checked={form.featured}
+                  onChange={(e) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      featured: e.target.checked,
+                    }))
+                  }
+                />
+              }
+              label="Producto destacado"
+            />
 
             {form.image &&
               !imageError && (
