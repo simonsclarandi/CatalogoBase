@@ -151,6 +151,21 @@ export default function ProductCard({ product }) {
           />
         )}
 
+        {product.featured && (
+          <Chip
+            label="Destacado"
+            color="warning"
+            size="small"
+            sx={{
+              position: 'absolute',
+              top: 14,
+              right: 14,
+              fontWeight: 700,
+              zIndex: 2,
+            }}
+          />
+        )}
+
         {/* SIN STOCK */}
         {product.stock === 0 && (
           <Box
