@@ -67,8 +67,13 @@ export default function Navbar() {
       );
   }, []);
 
+  const isHome =
+    location.pathname === '/';
+
   const isTransparent =
-    navbar.transparentOnTop && !scrolled;
+    isHome &&
+    navbar.transparentOnTop &&
+    !scrolled;
 
   return (
     <AppBar
