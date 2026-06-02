@@ -4,7 +4,7 @@ import {
   getDownloadURL,
 } from 'firebase/storage';
 
-import { storage } from '../firebaseConfig';
+import { storage } from '../auth/firebaseConfig';
 
 export const storageService = {
   async uploadImage(file) {
