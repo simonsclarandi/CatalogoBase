@@ -299,6 +299,50 @@ export default function ProductCard({ product }) {
           </Stack>
         </Box>
 
+        {product.promotions?.length > 0 && (
+
+          <Stack
+
+            direction="row"
+
+            spacing={1}
+
+            flexWrap="wrap"
+
+            sx={{
+
+              mt: 1.5,
+
+              mb: 1,
+
+            }}
+
+          >
+
+            {product.promotions.map(
+
+              (promo, index) => (
+
+                <Chip
+
+                  key={index}
+
+                  label={promo}
+
+                  size="small"
+
+                  color="success"
+
+                />
+
+              )
+
+            )}
+
+          </Stack>
+
+        )}
+
         {/* CUOTAS */}
         <Typography
           variant="body2"

@@ -18,9 +18,9 @@ export function ProductProvider({ children }) {
 
   const addProduct = (data) => productService.add(data);
 
-  const updateProduct = (id, data) => productService.update(id, data);
+  const updateProduct = (id, oldProduct, data) => productService.update(id, oldProduct, data);
 
-  const deleteProduct = (id) => productService.delete(id);
+  const deleteProduct = (id, product) => productService.delete(id, product);
 
   const getCategories = () => {
     const cats = products.map((p) => p.category).filter(Boolean);

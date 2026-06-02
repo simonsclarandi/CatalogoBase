@@ -16,6 +16,8 @@ import {
 
 import ProductInfoSection from '../sections/ProductInfoSection';
 
+import ProductCard from '../components/ProductCard';
+
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
 import WorkspacePremiumOutlinedIcon from '@mui/icons-material/WorkspacePremiumOutlined';
@@ -47,6 +49,15 @@ export default function ProductDetail() {
   const { addToCart } = useCart();
 
   const product = products.find((p) => p.id === id);
+
+  const relatedProducts =
+    products
+      .filter(
+        (p) =>
+          p.id !== product?.id &&
+          p.category === product?.category
+      )
+      .slice(0, 4);
 
   const [selectedImage, setSelectedImage] =
   useState(product.image);
@@ -211,6 +222,52 @@ export default function ProductDetail() {
             />
           </Grid>
         </Grid>
+        
+        {relatedProducts.length > 0 && (
+
+          <Box sx={{ mt: 10 }}>
+
+            <Typography
+              variant="h4"
+              sx={{
+                mb: 4,
+                fontWeight: 700,
+              }}
+            >
+              También te puede interesar
+            </Typography>
+
+            <Grid
+              container
+              spacing={3}
+            >
+
+              {relatedProducts.map(
+                (item) => (
+
+                  <Grid
+                    item
+                    xs={12}
+                    sm={6}
+                    md={3}
+                    key={item.id}
+                  >
+
+                    <ProductCard
+                      product={item}
+                    />
+
+                  </Grid>
+
+                )
+              )}
+
+            </Grid>
+
+          </Box>
+
+        )}
+        
       </Container>
     </Box>
   );

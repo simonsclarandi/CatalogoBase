@@ -1,5 +1,7 @@
 import { useState, useMemo } from 'react';
 
+import { useNavigate } from 'react-router-dom';
+
 import {
   Container,
   Typography,
@@ -28,6 +30,8 @@ import {
   Avatar,
   FormControlLabel,
   Checkbox,
+  MenuItem,
+  Select,
 } from '@mui/material';
 
 import AddIcon from '@mui/icons-material/Add';
@@ -38,6 +42,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import InventoryIcon from '@mui/icons-material/Inventory';
 import LogoutIcon from '@mui/icons-material/Logout';
 import SearchIcon from '@mui/icons-material/Search';
+import StorefrontIcon from '@mui/icons-material/Storefront';
 
 import { useProducts } from '../context/ProductContext';
 import { useAuth } from '../auth/useAuth';
@@ -70,6 +75,10 @@ const EMPTY_FORM = {
   promotion: '',
 
   promotions: '',
+
+  imagePath: '',
+
+  galleryPaths: [],
 };
 
 export default function AdminPage() {
@@ -78,12 +87,15 @@ export default function AdminPage() {
     addProduct,
     updateProduct,
     deleteProduct,
+    getCategories,
   } = useProducts();
 
   const {
     user,
     logout,
   } = useAuth();
+
+  const navigate = useNavigate();
 
   const [form, setForm] = useState(EMPTY_FORM);
 
@@ -108,6 +120,9 @@ export default function AdminPage() {
   const [imageError, setImageError] = useState('');
 
   const [uploadingImage, setUploadingImage] =
+  useState(false);
+
+  const [uploadingGallery, setUploadingGallery] =
   useState(false);
 
   const showSnack = (
@@ -241,10 +256,22 @@ export default function AdminPage() {
             ?.split(',')
             .map((promo) => promo.trim())
             .filter(Boolean) || [],
+      imagePath: form.imagePath || '',
+      galleryPaths:
+        form.galleryPaths || [],
     };
 
     if (editingId) {
-      updateProduct(editingId, payload);
+      const oldProduct =
+        products.find(
+          p => p.id === editingId
+        );
+
+      updateProduct(
+        editingId,
+        oldProduct,
+        payload
+      );
 
       showSnack(
         'Producto actualizado correctamente'
@@ -260,8 +287,8 @@ export default function AdminPage() {
     closeDialog();
   };
 
-  const handleDelete = (id) => {
-    deleteProduct(id);
+  const handleDelete = (product) => {
+    deleteProduct(product.id, product);
 
     setDeleteConfirm(null);
 
@@ -283,14 +310,15 @@ export default function AdminPage() {
 
         setUploadingImage(true);
 
-        const url =
+        const result =
           await storageService.uploadImage(
             file
           );
 
         setForm(prev => ({
           ...prev,
-          image: url,
+          image: result.url,
+          imagePath: result.path,
         }));
 
         showSnack(
@@ -307,6 +335,80 @@ export default function AdminPage() {
       } finally {
 
         setUploadingImage(false);
+
+      }
+  };
+
+  const handleGalleryUpload =
+    async (e) => {
+
+      const files =
+        Array.from(
+          e.target.files || []
+        );
+
+      if (!files.length) return;
+
+      try {
+
+        setUploadingGallery(true);
+
+        const uploadedFiles =
+          await Promise.all(
+            files.map(file =>
+              storageService.uploadImage(
+                file
+              )
+            )
+          );
+
+        setForm(prev => {
+
+          const currentGallery =
+            Array.isArray(prev.gallery)
+              ? prev.gallery
+              : prev.gallery
+                  ?.split(',')
+                  .filter(Boolean) || [];
+
+          return {
+            ...prev,
+            gallery: [
+              ...currentGallery,
+              ...urls,
+            ].join(','),
+
+            galleryPaths: [
+              ...(prev.galleryPaths || []),
+              ...paths,
+            ],
+          };
+        });
+
+        const urls =
+          uploadedFiles.map(
+            item => item.url
+          );
+
+        const paths =
+          uploadedFiles.map(
+            item => item.path
+          );
+
+        showSnack(
+          `${uploadedFiles.length} imágenes cargadas`
+        );
+
+      } catch {
+
+        showSnack(
+          'Error al subir galería',
+          'error'
+        );
+
+      } finally {
+
+        setUploadingGallery(false);
 
       }
   };
@@ -474,6 +576,24 @@ export default function AdminPage() {
                 Salir
               </Button>
 
+            {/* HOME */}  
+              <Button
+                variant="outlined"
+                startIcon={<StorefrontIcon />}
+                onClick={() => navigate('/')}
+                sx={{
+                  color: '#2E2E2E',
+                  borderColor: 'rgba(46,46,46,0.2)',
+
+                  '&:hover': {
+                    borderColor: '#2E2E2E',
+                    backgroundColor: 'rgba(255,255,255,0.35)',
+                  },
+                }}
+              >
+                Pagina Principal
+              </Button>
+
               {/* CREATE */}
               <Button
                 variant="contained"
@@ -493,6 +613,65 @@ export default function AdminPage() {
       </Box>
 
       <Container maxWidth="lg">
+
+        <Grid
+          container
+          spacing={2}
+          sx={{ mb: 4 }}
+        >
+          <Grid item xs={6} md={3}>
+            <Paper sx={{ p: 2 }}>
+              <Typography variant="h4">
+                {products.length}
+              </Typography>
+              <Typography>
+                Productos
+              </Typography>
+            </Paper>
+          </Grid>
+
+          <Grid item xs={6} md={3}>
+            <Paper sx={{ p: 2 }}>
+              <Typography variant="h4">
+                {
+                  products.filter(
+                    p => p.featured
+                  ).length
+                }
+              </Typography>
+              <Typography>
+                Destacados
+              </Typography>
+            </Paper>
+          </Grid>
+
+          <Grid item xs={6} md={3}>
+            <Paper sx={{ p: 2 }}>
+              <Typography variant="h4">
+                {
+                  products.filter(
+                    p => p.stock === 0
+                  ).length
+                }
+              </Typography>
+              <Typography>
+                Sin stock
+              </Typography>
+            </Paper>
+          </Grid>
+
+          <Grid item xs={6} md={3}>
+            <Paper sx={{ p: 2 }}>
+              <Typography variant="h4">
+                {getCategories().length - 1}
+              </Typography>
+              <Typography>
+                Categorías
+              </Typography>
+            </Paper>
+          </Grid>
+        </Grid>
+
         {/* SEARCH */}
         <Box sx={{ mb: 2 }}>
           <TextField
@@ -929,16 +1108,31 @@ export default function AdminPage() {
 
             <Grid item xs={12}>
               <TextField
+                select
                 label="Categoría"
                 name="category"
-                value={
-                  form.category
-                }
-                onChange={
-                  handleChange
-                }
+                value={form.category}
+                onChange={handleChange}
                 fullWidth
-              />
+              >
+                {[
+                  'Velas',
+                  'Difusores',
+                  'Decoración',
+                  'Textiles',
+                  'Organización',
+                  'Cocina',
+                  'Living',
+                  'Dormitorio',
+                ].map((cat) => (
+                  <MenuItem
+                    key={cat}
+                    value={cat}
+                  >
+                    {cat}
+                  </MenuItem>
+                ))}
+              </TextField>
             </Grid>
 
             <Grid item xs={12}>
@@ -982,19 +1176,74 @@ export default function AdminPage() {
             </Grid>
 
             <Grid item xs={12}>
-              <TextField
-                label="Galería de imágenes"
-                name="gallery"
-                value={form.gallery}
-                onChange={
-                  handleChange
-                }
-                fullWidth
-                multiline
-                rows={3}
-                helperText="Separá múltiples imágenes con comas"
-              />
+
+              <Typography
+                variant="subtitle2"
+                sx={{ mb: 1 }}
+              >
+                Galería de imágenes
+              </Typography>
+
+              <Button
+                component="label"
+                variant="outlined"
+                disabled={uploadingGallery}
+              >
+                {uploadingGallery
+                  ? 'Subiendo...'
+                  : 'Agregar imágenes'}
+                
+                <input
+                  hidden
+                  multiple
+                  type="file"
+                  accept="image/*"
+                  onChange={
+                    handleGalleryUpload
+                  }
+                />
+              </Button>
+
             </Grid>
+
+            {form.gallery && (
+
+              <Grid item xs={12}>
+
+                <Box
+                  sx={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: 1,
+                  }}
+                >
+
+                  {form.gallery
+                    .split(',')
+                    .filter(Boolean)
+                    .map((img, index) => (
+
+                      <Box
+                        key={index}
+                        component="img"
+                        src={img}
+                        sx={{
+                          width: 80,
+                          height: 80,
+                          objectFit: 'cover',
+                          borderRadius: 2,
+                          border:
+                            '1px solid #ddd',
+                        }}
+                      />
+
+                  ))}
+
+                </Box>
+
+              </Grid>
+
+            )}
 
             <Grid item xs={12} md={6}>
               <TextField
@@ -1169,7 +1418,7 @@ export default function AdminPage() {
             color="error"
             onClick={() =>
               handleDelete(
-                deleteConfirm?.id
+                deleteConfirm
               )
             }
           >
