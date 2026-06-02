@@ -43,6 +43,9 @@ import { useProducts } from '../context/ProductContext';
 import { useAuth } from '../auth/useAuth';
 import { formatCurrency } from '../utils/whatsapp';
 
+import { storageService }
+from '../services/storageService';
+
 const ROWS_PER_PAGE_OPTIONS = [10, 25, 50];
 
 const EMPTY_FORM = {
@@ -103,6 +106,9 @@ export default function AdminPage() {
   const [rowsPerPage, setRowsPerPage] = useState(10);
 
   const [imageError, setImageError] = useState('');
+
+  const [uploadingImage, setUploadingImage] =
+  useState(false);
 
   const showSnack = (
     message,
@@ -263,6 +269,46 @@ export default function AdminPage() {
       'Producto eliminado',
       'info'
     );
+  };
+
+  const handleImageUpload =
+    async (e) => {
+
+      const file =
+        e.target.files?.[0];
+
+      if (!file) return;
+
+      try {
+
+        setUploadingImage(true);
+
+        const url =
+          await storageService.uploadImage(
+            file
+          );
+
+        setForm(prev => ({
+          ...prev,
+          image: url,
+        }));
+
+        showSnack(
+          'Imagen subida correctamente'
+        );
+
+      } catch {
+
+        showSnack(
+          'Error al subir imagen',
+          'error'
+        );
+
+      } finally {
+
+        setUploadingImage(false);
+
+      }
   };
 
   const filteredProducts = useMemo(() => {
@@ -912,6 +958,27 @@ export default function AdminPage() {
                   'Ingresá la URL de una imagen accesible públicamente'
                 }
               />
+            </Grid>
+
+            <Grid item xs={12}>
+              <Button
+                component="label"
+                variant="outlined"
+                disabled={uploadingImage}
+              >
+                {uploadingImage
+                  ? 'Subiendo...'
+                  : 'Subir imagen desde PC'}
+
+                <input
+                  hidden
+                  type="file"
+                  accept="image/*"
+                  onChange={
+                    handleImageUpload
+                  }
+                />
+              </Button>
             </Grid>
 
             <Grid item xs={12}>
