@@ -165,7 +165,7 @@ export default function Navbar() {
             <Box
               sx={{
                 display: {
-                  xs: 'none',
+                  xs: 'block',
                   sm: 'block',
                 },
               }}
