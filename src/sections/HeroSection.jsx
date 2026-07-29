@@ -134,7 +134,7 @@ export default function HeroSection({
             variant="h1"
             sx={{
               fontSize: {
-                xs: '3.2rem',
+                xs: '2.5rem',
                 sm: '4rem',
                 md: '6rem',
               },

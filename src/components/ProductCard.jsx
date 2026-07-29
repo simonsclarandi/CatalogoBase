@@ -103,7 +103,7 @@ export default function ProductCard({ product }) {
           }}
           sx={{
             objectFit: 'cover',
-
+            height: { xs: 180, sm: 280, md: 380 },
             transition: 'transform 0.7s ease',
           }}
         />
@@ -204,7 +204,7 @@ export default function ProductCard({ product }) {
 
           pb: 2,
 
-          p: 3.5,
+          p: { xs: 1.5, sm: 3.5 },
         }}
       >
         {/* NOMBRE */}
@@ -212,7 +212,7 @@ export default function ProductCard({ product }) {
           variant="h6"
           component="h3"
           sx={{
-            fontSize: '1.12rem',
+            fontSize: { xs: '0.9rem', sm: '1.12rem' },
 
             lineHeight: 1.3,
 
@@ -237,7 +237,7 @@ export default function ProductCard({ product }) {
           variant="body2"
           color="text.secondary"
           sx={{
-            display: '-webkit-box',
+            display: { xs: 'none', sm: '-webkit-box' },
 
             WebkitLineClamp: 2,
 
@@ -362,13 +362,11 @@ export default function ProductCard({ product }) {
       {/* ACCIONES */}
       <CardActions
         sx={{
-          px: 3.5,
-
-          pb: 3.5,
-
+          px: { xs: 1.5, sm: 3.5 },
+          pb: { xs: 1.5, sm: 3.5 },
           pt: 0,
-
           gap: 1,
+          flexWrap: { xs: 'wrap', sm: 'nowrap' }
         }}
       >
         {/* AGREGAR */}

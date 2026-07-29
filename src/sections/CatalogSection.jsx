@@ -96,7 +96,7 @@ export default function CatalogSection({
           {[...Array(8)].map((_, i) => (
             <Grid
               item
-              xs={12}
+              xs={6}
               sm={6}
               md={4}
               lg={3}
@@ -136,7 +136,7 @@ export default function CatalogSection({
           {filtered.map((product, index) => (
             <Grid
               item
-              xs={12}
+              xs={6}
               sm={6}
               md={4}
               lg={3}

@@ -65,8 +65,8 @@ export default function ProductInfoSection({
         variant="h2"
         sx={{
           fontSize: {
-            xs: '2.3rem',
-            md: '3.5rem',
+            xs: '1.8rem',
+            md: '3rem',
           },
 
           lineHeight: 1.05,
@@ -111,8 +111,8 @@ export default function ProductInfoSection({
               fontWeight: 700,
 
               fontSize: {
-                xs: '2rem',
-                md: '2.7rem',
+                xs: '1.6rem',
+                md: '2.5rem',
               },
             }}
           >

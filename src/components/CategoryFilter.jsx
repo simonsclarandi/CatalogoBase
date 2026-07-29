@@ -18,9 +18,11 @@ export default function CategoryFilter({
     <Box
       sx={{
         overflowX: 'auto',
-
+        WebkitOverflowScrolling: 'touch',
         pb: 1,
         pt: 1,
+        px: { xs: 2, md: 0 }, 
+        mx: { xs: -2, md: 0 },
 
         '&::-webkit-scrollbar': {
           display: 'none',

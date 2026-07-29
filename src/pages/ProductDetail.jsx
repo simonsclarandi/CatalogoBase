@@ -151,8 +151,8 @@ export default function ProductDetail() {
                   width: '100%',
 
                   height: {
-                    xs: 420,
-                    md: 720,
+                    xs: 360,
+                    md: 600,
                   },
 
                   objectFit: 'cover',

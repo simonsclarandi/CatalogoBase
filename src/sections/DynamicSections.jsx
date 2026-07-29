@@ -36,34 +36,44 @@ export default function DynamicSections() {
   const filtered = useMemo(() => {
     const searchLower = search.toLowerCase();
 
-    return products.filter((p) => {
+    // 1. Primero filtramos por categoría y búsqueda (tu lógica original)
+    const filteredProducts = products.filter((p) => {
       const matchCategory =
         category === 'Todos' ||
         p.category === category;
 
       const matchSearch =
         !search ||
-        p.name
-          ?.toLowerCase()
-          .includes(searchLower) ||
-        p.description
-          ?.toLowerCase()
-          .includes(searchLower) ||
-        p.category
-          ?.toLowerCase()
-          .includes(searchLower);
+        p.name?.toLowerCase().includes(searchLower) ||
+        p.description?.toLowerCase().includes(searchLower) ||
+        p.category?.toLowerCase().includes(searchLower);
 
       return matchCategory && matchSearch;
     });
+
+    // 2. Luego ordenamos para enviar los "sin stock" al fondo
+    return filteredProducts.sort((a, b) => {
+      const aSinStock = a.stock === 0;
+      const bSinStock = b.stock === 0;
+
+      if (aSinStock && !bSinStock) return 1;  // 'a' va después de 'b'
+      if (!aSinStock && bSinStock) return -1; // 'a' va antes que 'b'
+      return 0; // Mantienen su orden original si ambos tienen o no tienen stock
+    });
   }, [products, category, search]);
 
-  const featuredProducts = useMemo(
-    () =>
-      products.filter(
-        (p) => p.featured === true
-      ),
-    [products]
-  );
+  const featuredProducts = useMemo(() => {
+    const featured = products.filter((p) => p.featured === true);
+    
+    return featured.sort((a, b) => {
+      const aSinStock = a.stock === 0;
+      const bSinStock = b.stock === 0;
+
+      if (aSinStock && !bSinStock) return 1;
+      if (!aSinStock && bSinStock) return -1;
+      return 0;
+    });
+  }, [products]);
 
   const featuredSection =
     featuredProducts.length > 0 && (
@@ -103,7 +113,7 @@ export default function DynamicSections() {
             (product) => (
               <Grid
                 item
-                xs={12}
+                xs={6}
                 sm={6}
                 md={4}
                 key={product.id}
