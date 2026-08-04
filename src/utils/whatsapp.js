@@ -43,7 +43,7 @@ export const buildWhatsAppLink = (
   });
 
   const message = [
-    `✨ *Nuevo pedido desde ${STORE_CONFIG.name}*`,
+    `✨ *Nuevo pedido desde ${STORE_CONFIG.business.name}*`,
     '',
     ...lines.flatMap((line) => [line, '']),
     '──────────────────',

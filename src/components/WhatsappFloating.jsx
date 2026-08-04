@@ -17,7 +17,7 @@ export default function WhatsappFloating() {
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   const message = encodeURIComponent(
-    `¡Hola! Quisiera hacer una consulta sobre los productos de ${STORE_CONFIG.name}.`
+    `¡Hola! Quisiera hacer una consulta sobre los productos de ${STORE_CONFIG.business.name}.`
   );
 
   const whatsappUrl =

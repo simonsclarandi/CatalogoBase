@@ -11,7 +11,7 @@ export const STORE_CONFIG = {
     logo:
       'https://firebasestorage.googleapis.com/v0/b/proyecto-base-catalogo.firebasestorage.app/o/631813971_17964851334035181_1875526484002489809_n.jpg?alt=media&token=a1484170-3bf9-4c42-bd51-b9c1cf44b856',
 
-    whatsapp: '543517661740',
+    whatsapp: '5493516002199',
 
     instagram:
       'https://instagram.com/nordica.homee',
