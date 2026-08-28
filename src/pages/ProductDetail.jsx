@@ -48,6 +48,10 @@ export default function ProductDetail() {
 
   const { addToCart } = useCart();
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [id]);
+
   const product = products.find((p) => p.id === id);
 
   const relatedProducts =
