@@ -1124,6 +1124,9 @@ export default function AdminPage() {
                   'Cocina',
                   'Living',
                   'Dormitorio',
+                  'Accesorios de baño',
+                  'Vasos',
+                  'Botellas'
                 ].map((cat) => (
                   <MenuItem
                     key={cat}
