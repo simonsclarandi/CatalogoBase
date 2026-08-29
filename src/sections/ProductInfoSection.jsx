@@ -266,9 +266,9 @@ export default function ProductInfoSection({
             fontWeight: 700,
           }}
         >
-          {product.stock > 0
+          {/*{product.stock > 0
             ? `✓ Stock disponible (${product.stock} unidades)`
-            : `✗ ${productPage.outOfStockText}`}
+            : `✗ ${productPage.outOfStockText}`} */}
         </Typography>
       )}
 
