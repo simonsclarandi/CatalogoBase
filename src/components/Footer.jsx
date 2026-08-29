@@ -9,13 +9,15 @@ import {
 
 import InstagramIcon from '@mui/icons-material/Instagram';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
+import PaymentsIcon from '@mui/icons-material/Payments';
+import QrCode2Icon from '@mui/icons-material/QrCode2';
 
 import { useTheme } from '@mui/material/styles';
 
 import { STORE_CONFIG } from '../config/store';
 
 export default function Footer() {
-
   const theme = useTheme();
 
   return (
@@ -23,17 +25,12 @@ export default function Footer() {
       component="footer"
       sx={{
         mt: 10,
-
         pt: {
           xs: 7,
           md: 9,
         },
-
         pb: 5,
-
-        backgroundColor:
-          theme.custom.footer.background,
-
+        backgroundColor: theme.custom.footer.background,
         borderTop: `1px solid ${theme.palette.divider}`,
       }}
     >
@@ -52,7 +49,6 @@ export default function Footer() {
                   xs: '2rem',
                   md: '2.5rem',
                 },
-
                 mb: 1,
               }}
             >
@@ -63,11 +59,8 @@ export default function Footer() {
               variant="body2"
               sx={{
                 maxWidth: 560,
-
                 color: 'text.secondary',
-
                 mx: 'auto',
-
                 lineHeight: 1.8,
               }}
             >
@@ -76,10 +69,7 @@ export default function Footer() {
           </Box>
 
           {/* Redes */}
-          <Stack
-            direction="row"
-            spacing={1.5}
-          >
+          <Stack direction="row" spacing={1.5}>
             <IconButton
               href={STORE_CONFIG.business.instagram}
               target="_blank"
@@ -87,15 +77,9 @@ export default function Footer() {
               sx={{
                 width: 52,
                 height: 52,
-
-                bgcolor:
-                  theme.custom.cards.softBackground,
-
-                color:
-                  theme.palette.text.primary,
-
+                bgcolor: theme.custom.cards.softBackground,
+                color: theme.palette.text.primary,
                 transition: 'all 0.25s ease',
-
                 '&:hover': {
                   transform: 'translateY(-2px)',
                 },
@@ -111,15 +95,9 @@ export default function Footer() {
               sx={{
                 width: 52,
                 height: 52,
-
-                bgcolor:
-                  theme.custom.cards.softBackground,
-
-                color:
-                  theme.palette.text.primary,
-
+                bgcolor: theme.custom.cards.softBackground,
+                color: theme.palette.text.primary,
                 transition: 'all 0.25s ease',
-
                 '&:hover': {
                   transform: 'translateY(-2px)',
                 },
@@ -128,6 +106,39 @@ export default function Footer() {
               <WhatsAppIcon />
             </IconButton>
           </Stack>
+
+          {/* Formas de Pago */}
+          <Stack
+            direction={{ xs: 'column', sm: 'row' }}
+            spacing={{ xs: 2, sm: 4 }}
+            alignItems="center"
+            justifyContent="center"
+            sx={{ 
+              color: 'text.secondary',
+              pt: 1 
+            }}
+          >
+            <Stack direction="row" spacing={1} alignItems="center">
+              <AccountBalanceIcon fontSize="small" />
+              <Typography variant="body2" fontWeight={500}>
+                Transferencia
+              </Typography>
+            </Stack>
+
+            <Stack direction="row" spacing={1} alignItems="center">
+              <PaymentsIcon fontSize="small" />
+              <Typography variant="body2" fontWeight={500}>
+                Efectivo
+              </Typography>
+            </Stack>
+
+           {/* <Stack direction="row" spacing={1} alignItems="center">
+              <QrCode2Icon fontSize="small" />
+              <Typography variant="body2" fontWeight={500}>
+                QR <Typography component="span" variant="caption" sx={{ opacity: 0.7 }}>(+25% recargo)</Typography>
+              </Typography>
+            </Stack>*/}
+          </Stack> 
 
           {/* Línea */}
           <Divider
@@ -142,14 +153,11 @@ export default function Footer() {
             variant="caption"
             sx={{
               color: 'text.secondary',
-
               fontSize: '0.75rem',
-
               letterSpacing: '0.04em',
             }}
           >
-            © {new Date().getFullYear()} {' '}
-            {STORE_CONFIG.business.name}
+            © {new Date().getFullYear()} {STORE_CONFIG.business.name}
           </Typography>
         </Stack>
       </Container>

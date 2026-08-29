@@ -184,6 +184,11 @@ export default function HeroSection({
               placeholder="Buscar productos..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  scrollToCatalog();
+                }
+              }}
               autoComplete="off"
               size="medium"
               InputProps={{
@@ -312,6 +317,7 @@ export default function HeroSection({
               </Box>
             ))}
           </Stack>
+          
         </Box>
       </Container>
 
